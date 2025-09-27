@@ -1,0 +1,146 @@
+timestamp,event_type,event_value,event_description
+2024-12-31,economic_indicator,0.8406571330583421,Economic Data Release
+2025-01-02,treasury_auction,0.603550433308266,Treasury Security Auction
+2025-01-09,treasury_auction,1.0403660194615505,Treasury Security Auction
+2025-01-16,treasury_auction,1.204687433502749,Treasury Security Auction
+2025-01-23,treasury_auction,1.247431787123026,Treasury Security Auction
+2025-01-30,treasury_auction,0.8202837569929968,Treasury Security Auction
+2025-01-30,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2025-01-31,economic_indicator,1.0390207055189349,Economic Data Release
+2025-02-06,treasury_auction,1.314365742837504,Treasury Security Auction
+2025-02-13,treasury_auction,0.5438994842010253,Treasury Security Auction
+2025-02-20,treasury_auction,0.8057601068629158,Treasury Security Auction
+2025-02-27,treasury_auction,1.0413104971605551,Treasury Security Auction
+2025-02-28,economic_indicator,1.1925256462072569,Economic Data Release
+2025-03-06,treasury_auction,0.7832752878730815,Treasury Security Auction
+2025-03-13,treasury_auction,1.0012539077972766,Treasury Security Auction
+2025-03-20,treasury_auction,1.1471204467256513,Treasury Security Auction
+2025-03-21,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2025-03-27,treasury_auction,1.0956821714612897,Treasury Security Auction
+2025-03-31,economic_indicator,1.0202596282249703,Economic Data Release
+2025-04-03,treasury_auction,0.6740781974042561,Treasury Security Auction
+2025-04-10,treasury_auction,0.6196593672312062,Treasury Security Auction
+2025-04-17,treasury_auction,0.8987619524885674,Treasury Security Auction
+2025-04-24,treasury_auction,0.6143462328124387,Treasury Security Auction
+2025-04-30,economic_indicator,1.1149680893418668,Economic Data Release
+2025-05-01,treasury_auction,0.5423148836722999,Treasury Security Auction
+2025-05-02,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2025-05-08,treasury_auction,1.1660995730170376,Treasury Security Auction
+2025-05-15,treasury_auction,1.0260537165370902,Treasury Security Auction
+2025-05-22,treasury_auction,0.7772513693930303,Treasury Security Auction
+2025-05-29,treasury_auction,0.5053660263759483,Treasury Security Auction
+2025-05-31,economic_indicator,1.1759786755639576,Economic Data Release
+2025-06-05,treasury_auction,1.2601203255658224,Treasury Security Auction
+2025-06-12,treasury_auction,1.3803076353701478,Treasury Security Auction
+2025-06-13,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2025-06-19,treasury_auction,0.940725923948661,Treasury Security Auction
+2025-06-26,treasury_auction,1.208206638279843,Treasury Security Auction
+2025-06-30,economic_indicator,0.9178707505957068,Economic Data Release
+2025-07-03,treasury_auction,1.431017863313476,Treasury Security Auction
+2025-07-10,treasury_auction,1.3367776628449075,Treasury Security Auction
+2025-07-17,treasury_auction,0.7819326421038268,Treasury Security Auction
+2025-07-24,treasury_auction,0.5971830622150459,Treasury Security Auction
+2025-07-25,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2025-07-31,economic_indicator,1.1462267273409563,Economic Data Release
+2025-07-31,treasury_auction,1.034818659042247,Treasury Security Auction
+2025-08-07,treasury_auction,1.0745375593652051,Treasury Security Auction
+2025-08-14,treasury_auction,0.7901615711936375,Treasury Security Auction
+2025-08-21,treasury_auction,0.5780113787339058,Treasury Security Auction
+2025-08-28,treasury_auction,1.269262106264629,Treasury Security Auction
+2025-08-31,economic_indicator,0.838026699950746,Economic Data Release
+2025-09-04,treasury_auction,0.6392752777218248,Treasury Security Auction
+2025-09-11,treasury_auction,1.1255130847303798,Treasury Security Auction
+2025-09-18,treasury_auction,0.8680934990519255,Treasury Security Auction
+2025-09-19,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2025-09-25,treasury_auction,0.6310658884621468,Treasury Security Auction
+2025-09-30,economic_indicator,0.9306831461605828,Economic Data Release
+2025-10-02,treasury_auction,1.3015923279155686,Treasury Security Auction
+2025-10-09,treasury_auction,1.1814178644344455,Treasury Security Auction
+2025-10-16,treasury_auction,0.993219018711614,Treasury Security Auction
+2025-10-23,treasury_auction,1.2473569155880586,Treasury Security Auction
+2025-10-30,treasury_auction,0.9147906444713578,Treasury Security Auction
+2025-10-31,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2025-10-31,economic_indicator,0.975551523815034,Economic Data Release
+2025-11-06,treasury_auction,0.9975467234862976,Treasury Security Auction
+2025-11-13,treasury_auction,0.9560687619796332,Treasury Security Auction
+2025-11-20,treasury_auction,0.8340039655869506,Treasury Security Auction
+2025-11-27,treasury_auction,1.4480197475787493,Treasury Security Auction
+2025-11-30,economic_indicator,0.8262543153971224,Economic Data Release
+2025-12-04,treasury_auction,0.5203109155385423,Treasury Security Auction
+2025-12-11,treasury_auction,1.1170039917383383,Treasury Security Auction
+2025-12-12,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2025-12-18,treasury_auction,0.8942736449654615,Treasury Security Auction
+2025-12-25,treasury_auction,0.5166930539823844,Treasury Security Auction
+2025-12-31,economic_indicator,0.8894364337511376,Economic Data Release
+2026-01-01,treasury_auction,1.4328962269979268,Treasury Security Auction
+2026-01-08,treasury_auction,0.858677719249063,Treasury Security Auction
+2026-01-15,treasury_auction,1.2541650369538622,Treasury Security Auction
+2026-01-22,treasury_auction,1.044427772513698,Treasury Security Auction
+2026-01-29,treasury_auction,1.2212361347663716,Treasury Security Auction
+2026-01-30,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2026-01-31,economic_indicator,0.8016143131818338,Economic Data Release
+2026-02-05,treasury_auction,1.0577496477617985,Treasury Security Auction
+2026-02-12,treasury_auction,1.403783948243693,Treasury Security Auction
+2026-02-19,treasury_auction,1.279454578268632,Treasury Security Auction
+2026-02-26,treasury_auction,0.5703229924670293,Treasury Security Auction
+2026-03-01,economic_indicator,0.9883269365667894,Economic Data Release
+2026-03-05,treasury_auction,0.9152984077778024,Treasury Security Auction
+2026-03-12,treasury_auction,1.1928988352263272,Treasury Security Auction
+2026-03-19,treasury_auction,1.229216812872989,Treasury Security Auction
+2026-03-20,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2026-03-26,treasury_auction,1.0686474746072072,Treasury Security Auction
+2026-04-01,economic_indicator,1.195814518552179,Economic Data Release
+2026-04-02,treasury_auction,0.5500181572497553,Treasury Security Auction
+2026-04-09,treasury_auction,1.370040464507926,Treasury Security Auction
+2026-04-16,treasury_auction,1.2804264134752392,Treasury Security Auction
+2026-04-23,treasury_auction,1.1984053285520069,Treasury Security Auction
+2026-04-30,treasury_auction,0.8061161652103527,Treasury Security Auction
+2026-05-01,economic_indicator,0.8242073915536532,Economic Data Release
+2026-05-01,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2026-05-07,treasury_auction,1.3850010998057043,Treasury Security Auction
+2026-05-14,treasury_auction,0.6008920399076432,Treasury Security Auction
+2026-05-21,treasury_auction,0.8778074856445348,Treasury Security Auction
+2026-05-28,treasury_auction,0.5461172230166101,Treasury Security Auction
+2026-06-01,economic_indicator,0.8767196118942914,Economic Data Release
+2026-06-04,treasury_auction,0.8234294260393275,Treasury Security Auction
+2026-06-11,treasury_auction,0.9050109730353249,Treasury Security Auction
+2026-06-12,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2026-06-18,treasury_auction,0.5310443549505451,Treasury Security Auction
+2026-06-25,treasury_auction,1.2525916942503246,Treasury Security Auction
+2026-07-01,economic_indicator,1.1065583114605049,Economic Data Release
+2026-07-02,treasury_auction,1.1366824366903108,Treasury Security Auction
+2026-07-09,treasury_auction,1.4852377196344757,Treasury Security Auction
+2026-07-16,treasury_auction,1.1067678529629028,Treasury Security Auction
+2026-07-23,treasury_auction,1.1009916883211026,Treasury Security Auction
+2026-07-30,treasury_auction,1.149572752815285,Treasury Security Auction
+2026-07-31,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2026-08-01,economic_indicator,1.053147446247246,Economic Data Release
+2026-08-06,treasury_auction,1.0589694005115666,Treasury Security Auction
+2026-08-13,treasury_auction,1.1325425700917848,Treasury Security Auction
+2026-08-20,treasury_auction,0.9582164175882896,Treasury Security Auction
+2026-08-27,treasury_auction,0.7762608714590744,Treasury Security Auction
+2026-09-01,economic_indicator,1.1078031068022374,Economic Data Release
+2026-09-03,treasury_auction,1.1181261943878846,Treasury Security Auction
+2026-09-10,treasury_auction,0.8860265527263502,Treasury Security Auction
+2026-09-17,treasury_auction,0.5652616511794244,Treasury Security Auction
+2026-09-18,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2026-09-24,treasury_auction,1.2398039655722983,Treasury Security Auction
+2026-10-01,economic_indicator,1.0575874026294296,Economic Data Release
+2026-10-01,treasury_auction,1.3722383251590695,Treasury Security Auction
+2026-10-08,treasury_auction,0.7143312560903106,Treasury Security Auction
+2026-10-15,treasury_auction,0.5810229395064319,Treasury Security Auction
+2026-10-22,treasury_auction,0.9950790118495076,Treasury Security Auction
+2026-10-29,treasury_auction,1.0469703000964494,Treasury Security Auction
+2026-11-01,economic_indicator,0.8645270124978226,Economic Data Release
+2026-11-05,treasury_auction,1.2450973720939822,Treasury Security Auction
+2026-11-06,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2026-11-12,treasury_auction,0.6625017650536202,Treasury Security Auction
+2026-11-19,treasury_auction,1.157293167565378,Treasury Security Auction
+2026-11-26,treasury_auction,1.4697585905526922,Treasury Security Auction
+2026-12-01,economic_indicator,1.0592738514976765,Economic Data Release
+2026-12-03,treasury_auction,1.1313986524522366,Treasury Security Auction
+2026-12-10,treasury_auction,0.8183903717332071,Treasury Security Auction
+2026-12-17,treasury_auction,0.5898149897228763,Treasury Security Auction
+2026-12-18,fomc_meeting,1.0,Federal Open Market Committee Meeting
+2026-12-24,treasury_auction,0.6982419531583829,Treasury Security Auction
+2026-12-31,treasury_auction,1.018913887528067,Treasury Security Auction
