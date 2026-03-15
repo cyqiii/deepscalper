@@ -146,9 +146,10 @@ class TestAdaptiveCostModel:
     def test_adaptive_slippage(self, adaptive_cost_model):
         """Test adaptive slippage calculation."""
         # High volatility, low liquidity
+        adaptive_cost_model.slippage_rate = 0.001
         adaptive_cost_model.update_market_conditions(0.05, 100000, 0.01)
         cost = adaptive_cost_model._calculate_slippage(10.0, 100.0)
-        base_cost = 10.0 * 100.0 * 0.0  # No base slippage
+        base_cost = 10.0 * 100.0 * 0.001
         assert cost > base_cost
 
 

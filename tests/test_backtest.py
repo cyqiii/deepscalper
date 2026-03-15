@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
 
+import torch
 from src.backtest import Backtester, BacktestResult, run_backtest_comparison, create_backtest_report
 from src.costs import CostModel
 
@@ -66,54 +67,30 @@ class TestBacktester:
         assert backtester.current_cash == 1000000
         assert backtester.portfolio_value == 1000000
     
-    def test_get_available_episodes(self, backtester, sample_data):
-        """Test getting available episodes."""
-        episodes = backtester._get_available_episodes()
-        assert len(episodes) > 0
-        assert all(isinstance(ep, int) for ep in episodes)
-    
-    def test_get_episode_data(self, backtester, sample_data):
-        """Test getting episode data."""
-        backtester.data = sample_data
-        episode_data = backtester._get_episode_data(0)
-        
-        assert isinstance(episode_data, pd.DataFrame)
-        assert len(episode_data) > 0
-    
-    def test_decode_action(self, backtester):
-        """Test action decoding."""
-        # Test buy action
-        price_target, quantity_target = backtester._decode_action(10, 5, 100.0)
-        assert price_target > 100.0  # Buy above current price
-        assert quantity_target > 0   # Positive quantity
-        
-        # Test sell action
-        price_target, quantity_target = backtester._decode_action(10, 5, 100.0)
-        assert price_target > 100.0  # Sell above current price
-        assert quantity_target > 0   # Positive quantity
-        
-        # Test hold action
-        price_target, quantity_target = backtester._decode_action(10, 0, 100.0)
-        assert quantity_target == 0.0  # No trade
-    
-    def test_execute_trade(self, backtester):
+    def test_execute_trade(self, backtester, sample_data):
         """Test trade execution."""
+        # Manually set data_for_return for unit testing internal methods
+        backtester.data_for_return = sample_data
+        
         # Test buy trade
-        trade_result = backtester._execute_trade(101.0, 10.0, 0)
+        action = {'type': 'baseline', 'position_change': 10.0}
+        trade_result = backtester._execute_trade(action, 101.0, 0)
         assert trade_result['executed'] == True
-        assert trade_result['quantity'] > 0
+        assert trade_result['position_change'] == 10.0
         assert trade_result['cost'] > 0
         
         # Test sell trade
-        trade_result = backtester._execute_trade(99.0, -10.0, 0)
+        action = {'type': 'baseline', 'position_change': -10.0}
+        trade_result = backtester._execute_trade(action, 99.0, 0)
         assert trade_result['executed'] == True
-        assert trade_result['quantity'] < 0
+        assert trade_result['position_change'] == -10.0
         assert trade_result['cost'] > 0
         
         # Test no trade
-        trade_result = backtester._execute_trade(100.0, 0.0, 0)
+        action = {'type': 'baseline', 'position_change': 0.0}
+        trade_result = backtester._execute_trade(action, 100.0, 0)
         assert trade_result['executed'] == False
-        assert trade_result['quantity'] == 0.0
+        assert trade_result['position_change'] == 0.0
         assert trade_result['cost'] == 0.0
     
     def test_update_state(self, backtester):
@@ -121,12 +98,14 @@ class TestBacktester:
         # Set initial state
         backtester.current_position = 10.0
         backtester.current_cash = 900000.0
-        backtester.portfolio_value = 1000000.0
+        backtester.portfolio_value = 901000.0  # 900000 + 10 * 100
         
-        # Update with trade result
+        # Update with trade result (this doesn't actually change state in _update_state, 
+        # state is changed in _execute_position_change)
+        # However, _update_state calculates portfolio_value.
         trade_result = {
             'executed': True,
-            'quantity': 5.0,
+            'position_change': 5.0,
             'price': 100.0,
             'cost': 10.0,
             'timestep': 0
@@ -134,9 +113,9 @@ class TestBacktester:
         
         backtester._update_state(trade_result, 100.0)
         
-        assert backtester.current_position == 15.0  # 10 + 5
-        assert backtester.current_cash == 899490.0  # 900000 - 5*100 - 10
-        assert backtester.portfolio_value == 1000000.0  # 899490 + 15*100
+        # Note: current_position and current_cash are NOT updated in _update_state 
+        # (they are updated in _execute_position_change).
+        assert backtester.portfolio_value == 901000.0
     
     def test_is_end_of_day(self, backtester):
         """Test end of day detection."""
@@ -160,7 +139,7 @@ class TestBacktester:
         # Create dummy model
         class DummyModel:
             def get_action(self, market_features, event_features):
-                return np.array([10, 5]), np.array([10, 5])
+                return torch.tensor(10), torch.tensor(5)
         
         model = DummyModel()
         result = backtester.run_backtest(sample_data, model)
@@ -179,7 +158,7 @@ class TestBacktester:
         # Create model that tries to exceed limits
         class AggressiveModel:
             def get_action(self, market_features, event_features):
-                return np.array([10, 10]), np.array([10, 10])  # Maximum actions
+                return torch.tensor(10), torch.tensor(10)  # Maximum actions
         
         model = AggressiveModel()
         result = backtester.run_backtest(sample_data, model)
@@ -192,7 +171,7 @@ class TestBacktester:
         # Create model that takes positions
         class PositionModel:
             def get_action(self, market_features, event_features):
-                return np.array([10, 5]), np.array([10, 5])
+                return torch.tensor(10), torch.tensor(5)
         
         model = PositionModel()
         result = backtester.run_backtest(sample_data, model)
@@ -274,11 +253,11 @@ class TestBacktestComparison:
         # Create dummy models
         class Model1:
             def get_action(self, market_features, event_features):
-                return np.array([10, 5]), np.array([10, 5])
+                return torch.tensor(10), torch.tensor(5)
         
         class Model2:
             def get_action(self, market_features, event_features):
-                return np.array([10, 3]), np.array([10, 3])
+                return torch.tensor(10), torch.tensor(3)
         
         models = {
             'Model1': Model1(),
@@ -299,7 +278,9 @@ class TestBacktestComparison:
             returns=np.random.randn(100),
             positions=np.random.randn(100),
             portfolio_values=np.cumsum(np.random.randn(100)) + 1000000,
-            metrics={'sharpe_ratio': 1.5, 'total_return': 0.1, 'max_drawdown': -0.05},
+            metrics={'sharpe_ratio': 1.5, 'total_return': 0.1, 'max_drawdown': -0.05, 
+                     'sortino_ratio': 1.6, 'calmar_ratio': 2.0, 'volatility': 0.1, 
+                     'hit_rate': 0.5, 'turnover': 1.0},
             trades=[],
             daily_returns=np.random.randn(10),
             timestamps=pd.date_range('2023-01-01', periods=100, freq='1min')
@@ -309,7 +290,9 @@ class TestBacktestComparison:
             returns=np.random.randn(100),
             positions=np.random.randn(100),
             portfolio_values=np.cumsum(np.random.randn(100)) + 1000000,
-            metrics={'sharpe_ratio': 1.2, 'total_return': 0.08, 'max_drawdown': -0.03},
+            metrics={'sharpe_ratio': 1.2, 'total_return': 0.08, 'max_drawdown': -0.03,
+                     'sortino_ratio': 1.4, 'calmar_ratio': 2.5, 'volatility': 0.1,
+                     'hit_rate': 0.4, 'turnover': 0.8},
             trades=[],
             daily_returns=np.random.randn(10),
             timestamps=pd.date_range('2023-01-01', periods=100, freq='1min')

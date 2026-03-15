@@ -62,7 +62,7 @@ class TestPrioritizedReplayBuffer:
         buffer.add(state, action, reward, next_state, done, priority)
         
         assert len(buffer) == 1
-        assert buffer.priorities[0] == (priority ** buffer.alpha)
+        assert buffer.priorities[0] == pytest.approx(priority ** buffer.alpha)
     
     def test_sample_batch(self, buffer):
         """Test sampling batch."""
@@ -122,9 +122,9 @@ class TestPrioritizedReplayBuffer:
         
         buffer.update_priorities(indices, new_priorities)
         
-        assert buffer.priorities[0] == (0.8 ** buffer.alpha)
-        assert buffer.priorities[1] == (0.9 ** buffer.alpha)
-        assert buffer.priorities[2] == (0.7 ** buffer.alpha)
+        assert buffer.priorities[0] == pytest.approx(0.8 ** buffer.alpha)
+        assert buffer.priorities[1] == pytest.approx(0.9 ** buffer.alpha)
+        assert buffer.priorities[2] == pytest.approx(0.7 ** buffer.alpha)
     
     def test_beta_update(self, buffer):
         """Test beta update."""

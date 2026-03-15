@@ -26,9 +26,9 @@ baselines:
     threshold: 0.02
 data:
   bar_size: 1min
-  event_data_path: data\event_data.csv
+  event_data_path: data/event_data.csv
   event_features: true
-  futures_data_path: data\combined_futures.csv
+  futures_data_path: data/combined_futures.csv
   lookback_window: 60
   normalize_features: true
   resample_method: last

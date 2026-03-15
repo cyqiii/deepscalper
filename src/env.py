@@ -359,6 +359,20 @@ class FuturesTradingEnv(gym.Env):
         self.state.private_state = create_private_state(
             self.state.position, self.state.cash, self.state.time_remaining
         )
+        
+        # Daily flattening at the end of episode
+        if self.flatten_at_close and self._is_done():
+            if self.state.position != 0:
+                # Flatten position at current price
+                flatten_cost = self.cost_model.calculate_cost(
+                    -self.state.position, self.state.price, self.state.position
+                )
+                self.state.cash -= self.state.position * self.state.price + flatten_cost
+                self.state.position = 0.0
+                # Re-update private state after flattening
+                self.state.private_state = create_private_state(
+                    self.state.position, self.state.cash, self.state.time_remaining
+                )
     
     def _calculate_reward(self, trade_result: Dict[str, Any]) -> float:
         """

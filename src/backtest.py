@@ -97,6 +97,7 @@ class Backtester:
         self.current_position = 0.0
         self.current_cash = self.initial_cash
         self.portfolio_value = self.initial_cash
+        self.data_for_return = data
         
         # Process each timestep
         for i in range(len(data)):
@@ -271,7 +272,8 @@ class Backtester:
             cost = self.cost_model.calculate_cost(actual_change, price, self.current_position)
         
         # Calculate return
-        position_return = self.current_position * (price - self._get_previous_price(timestep)) / self._get_previous_price(timestep)
+        prev_price = self._get_previous_price(timestep, self.data_for_return)
+        position_return = self.current_position * (price - prev_price) / prev_price
         net_return = position_return - cost
         
         # Update position
@@ -288,12 +290,12 @@ class Backtester:
             'timestep': timestep
         }
     
-    def _get_previous_price(self, timestep: int) -> float:
+    def _get_previous_price(self, timestep: int, data: pd.DataFrame) -> float:
         """Get previous price for return calculation."""
         if timestep == 0:
-            return 100.0  # Default initial price
+            return data.iloc[0]['close']
         else:
-            return 100.0  # Simplified for now
+            return data.iloc[timestep - 1]['close']
     
     def _update_state(self, trade_result: Dict[str, Any], price: float):
         """Update backtesting state."""
